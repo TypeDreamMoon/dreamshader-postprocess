@@ -1,0 +1,37 @@
+Namespace(Name="PostProcess")
+{
+    Function Vignette(in vec2 uv, in float intensity, in float smoothness, out float result) {
+        float2 p = uv * (1.0 - uv.yx);
+        float v = p.x * p.y * max(intensity, 0.0);
+        result = pow(saturate(v), max(smoothness, 1e-5));
+    }
+
+    Function FilmGrain(in vec2 uv, in float time, out float result) {
+        result = frac(sin(dot(uv + time, float2(12.9898, 78.233))) * 43758.5453123);
+    }
+
+    Function ReinhardTonemap(in vec3 color, out vec3 result) {
+        result = color / (1.0 + color);
+    }
+
+    Function ACESApprox(in vec3 color, out vec3 result) {
+        float a = 2.51;
+        float b = 0.03;
+        float c = 2.43;
+        float d = 0.59;
+        float e = 0.14;
+        result = saturate((color * (a * color + b)) / (color * (c * color + d) + e));
+    }
+
+    Function ChromaticAberrationUVs(in vec2 uv, in float amount, out vec2 redUV, out vec2 greenUV, out vec2 blueUV) {
+        float2 dir = uv - 0.5;
+        redUV = uv + dir * amount;
+        greenUV = uv;
+        blueUV = uv - dir * amount;
+    }
+
+    Function Grayscale(in vec3 color, out vec3 result) {
+        float luma = dot(color, float3(0.2126, 0.7152, 0.0722));
+        result = float3(luma, luma, luma);
+    }
+}

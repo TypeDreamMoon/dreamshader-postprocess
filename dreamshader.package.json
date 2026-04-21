@@ -1,0 +1,15 @@
+{
+  "name": "@typedreammoon/dreamshader-postprocess",
+  "version": "1.0.0",
+  "displayName": "DreamShader PostProcess",
+  "description": "Post-process color, vignette and tonemapping helpers for DreamShaderLang.",
+  "author": "TypeDreamMoon",
+  "repository": "https://github.com/TypeDreamMoon/dreamshader-postprocess",
+  "license": "MIT",
+  "dreamshader": {
+    "language": "DreamShaderLang",
+    "version": ">=1.0.0",
+    "entry": "Library/PostProcess.dsh"
+  },
+  "keywords": ["postprocess", "vignette", "tonemap", "screen"]
+}
